@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack — Patient Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✚</span>
+      <div>
+        <h1>MediTrack</h1>
+        <p>Patient Management System</p>
+      </div>
+    </div>
+    <button id="addPatientBtn" class="btn btn-primary">+ Add Patient</button>
+  </header>
+
+  <main class="container">
+    <!-- Stats cards -->
+    <section class="stats" id="stats">
+      <div class="stat-card"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total Patients</span></div>
+      <div class="stat-card critical"><span class="stat-num" id="statCritical">0</span><span class="stat-label">Critical</span></div>
+      <div class="stat-card stable"><span class="stat-num" id="statStable">0</span><span class="stat-label">Stable</span></div>
+      <div class="stat-card recovering"><span class="stat-num" id="statRecovering">0</span><span class="stat-label">Recovering</span></div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <input type="text" id="searchInput" placeholder="Search by name, condition, or ID…" />
+      <select id="statusFilter">
+        <option value="all">All Statuses</option>
+        <option value="Critical">Critical</option>
+        <option value="Stable">Stable</option>
+        <option value="Recovering">Recovering</option>
+      </select>
+    </section>
+
+    <!-- Patient table -->
+    <section class="table-wrap">
+      <table id="patientTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Age</th><th>Gender</th>
+            <th>Blood Group</th><th>Condition</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="patientTableBody"></tbody>
+      </table>
+      <p id="emptyMsg" class="empty-msg hidden">No patients found. Click "+ Add Patient" to get started.</p>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modalTitle">Add Patient</h2>
+      <form id="patientForm">
+        <input type="hidden" id="patientId" />
+        <div class="grid2">
+          <label>Name *<input type="text" id="fName" required /></label>
+          <label>Age<input type="number" id="fAge" min="0" max="150" /></label>
+          <label>Gender
+            <select id="fGender">
+              <option>Unknown</option><option>Female</option><option>Male</option><option>Other</option>
+            </select>
+          </label>
+          <label>Blood Group
+            <select id="fBlood">
+              <option value="">Unknown</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </label>
+          <label>Condition<input type="text" id="fCondition" placeholder="e.g. Diabetes Type 2" /></label>
+          <label>Status
+            <select id="fStatus">
+              <option>Stable</option><option>Critical</option><option>Recovering</option>
+            </select>
+          </label>
+          <label>Phone<input type="text" id="fPhone" /></label>
+        </div>
+        <label>Notes<textarea id="fNotes" rows="3"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
